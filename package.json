@@ -1,0 +1,66 @@
+{
+  "name": "@crisplo/shopify-csv-preflight-mcp",
+  "mcpName": "com.crisplo/shopify-csv-preflight-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency local MCP server (stdio JSON-RPC 2.0) for Shopify & WooCommerce product CSV preflight auditing: scientific-notation barcodes, stripped leading zeros, European comma prices, UTF-8 BOM, and Handle/Option checks.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ww1049282751/shopify-csv-preflight-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ww1049282751/shopify-csv-preflight-mcp/issues"
+  },
+  "bin": {
+    "crisplo-shopify-csv-preflight-mcp": "./bin/cli.js",
+    "shopify-csv-preflight-mcp": "./bin/cli.js"
+  },
+  "main": "./src/server.js",
+  "exports": {
+    ".": "./src/server.js",
+    "./tools": "./src/tools.js",
+    "./auditor": "./src/csv-auditor.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "glama.json",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node --test tests/*.test.js",
+    "check:syntax": "node --check bin/cli.js && node --check src/csv-auditor.js && node --check src/tools.js && node --check src/server.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "shopify",
+    "woocommerce",
+    "csv",
+    "csv-validator",
+    "ecommerce",
+    "barcode",
+    "gtin",
+    "upc",
+    "ean",
+    "excel",
+    "claude-desktop",
+    "cursor",
+    "rowlatch"
+  ],
+  "author": "Crisplo",
+  "homepage": "https://rowlatch.crisplo.com/free-csv-check",
+  "license": "MIT",
+  "dependencies": {}
+}
